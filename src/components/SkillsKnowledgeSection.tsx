@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import { BookOpenCheck, Cpu, Gauge, Layers, Settings2, Thermometer, Zap } from 'lucide-react';
 import { useState } from 'react';
-import { RELEVANT_KNOWLEDGE, TECHNICAL_SKILLS, type TechnicalSkill } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
+import type { TechnicalSkill } from '../data/portfolioData';
 
 type FilterTab = 'All' | TechnicalSkill['category'];
 
@@ -30,12 +31,13 @@ function getSkillIcon(id: string) {
 }
 
 export function SkillsKnowledgeSection() {
+  const { technicalSkills, relevantKnowledge } = usePortfolio();
   const [selectedTab, setSelectedTab] = useState<FilterTab>('All');
 
   const visibleSkills =
     selectedTab === 'All'
-      ? TECHNICAL_SKILLS
-      : TECHNICAL_SKILLS.filter((skill) => skill.category === selectedTab);
+      ? technicalSkills
+      : technicalSkills.filter((skill) => skill.category === selectedTab);
 
   return (
     <section
@@ -124,7 +126,7 @@ export function SkillsKnowledgeSection() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {RELEVANT_KNOWLEDGE.map((item, idx) => (
+            {relevantKnowledge.map((item, idx) => (
               <div
                 key={item.index}
                 className="rounded-2xl bg-[#2B000D] border border-[#D9476D]/25 p-5 flex items-start gap-4"

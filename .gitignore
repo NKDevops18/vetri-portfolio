@@ -4,3 +4,10 @@ dist/
 .env.local
 .DS_Store
 *.log
+*.tsbuildinfo
+__pycache__/
+*.pyc
+backend/__pycache__/
+backend/*.db
+backend/*.sqlite3
+backend/messages.json

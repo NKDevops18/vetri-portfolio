@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
 import { Target, UserCheck } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export function AboutBand() {
+  const { profile } = usePortfolio();
   return (
     <section
       id="about"
@@ -27,7 +28,7 @@ export function AboutBand() {
               Hands-On Engineering Discipline Built on the Production Floor.
             </h2>
             <p className="text-base sm:text-lg text-[#FFF0F4]/95 leading-relaxed">
-              {PROFILE.personalStatement}
+              {profile.personalStatement}
             </p>
           </motion.div>
 
@@ -46,7 +47,7 @@ export function AboutBand() {
                   <span>02 / Career Objective</span>
                 </div>
                 <p className="text-base sm:text-lg text-[#FFF0F4]/90 leading-relaxed">
-                  {PROFILE.careerObjective}
+                  {profile.careerObjective}
                 </p>
               </div>
 
@@ -55,7 +56,7 @@ export function AboutBand() {
                   Target Operational Roles
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {PROFILE.targetAreas.map((area) => (
+                  {profile.targetAreas.map((area) => (
                     <span
                       key={area}
                       className="px-3 py-1.5 rounded-lg bg-[#7C0A2A]/55 border border-[#D9476D]/35 text-xs font-semibold text-[#FFF0F4]"

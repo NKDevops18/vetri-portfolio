@@ -1,12 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Building2, CheckCircle2, ChevronRight, Wrench } from 'lucide-react';
 import { useState } from 'react';
-import { INTERNSHIP, PROCESS_STAGES } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export function InternshipSection() {
-  const [activeStageId, setActiveStageId] = useState(PROCESS_STAGES[0].id);
+  const { experiences } = usePortfolio();
+  const activeExp = experiences[0];
+  const stages = activeExp?.processStages || [];
+  const [activeStageId, setActiveStageId] = useState(stages[0]?.id || 'assembly-prep');
   const activeStage =
-    PROCESS_STAGES.find((stage) => stage.id === activeStageId) ?? PROCESS_STAGES[0];
+    stages.find((stage) => stage.id === activeStageId) ?? stages[0];
 
   return (
     <section id="internship" className="py-20 lg:py-28 bg-[#2B000D] text-[#FFF0F4]">
@@ -27,9 +30,9 @@ export function InternshipSection() {
               <Building2 className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-sm font-extrabold text-[#FFF0F4]">{INTERNSHIP.company}</p>
+              <p className="text-sm font-extrabold text-[#FFF0F4]">{activeExp.company}</p>
               <p className="font-mono text-xs text-[#D9476D] font-semibold">
-                {INTERNSHIP.role} • {INTERNSHIP.year}
+                {activeExp.role} • {activeExp.year}
               </p>
             </div>
           </div>
@@ -41,19 +44,19 @@ export function InternshipSection() {
             <div className="flex items-center gap-2.5 text-[#FFF0F4]">
               <Wrench className="w-4 h-4 text-[#FFF0F4]" />
               <span className="font-mono text-xs uppercase tracking-[0.16em] font-semibold">
-                Interactive Process Stage Explorer — JR Sensing &amp; Electronics Technologies
+                Interactive Process Stage Explorer — {activeExp.company}
               </span>
             </div>
             <span className="px-2.5 py-1 rounded-md bg-[#D9476D] text-[#2B000D] font-mono text-[11px] font-bold">
-              5 PRODUCTION STAGES
+              {stages.length} PRODUCTION STAGES
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Stage Selector Tabs */}
             <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#7C0A2A]/70 p-4 sm:p-6 space-y-2.5 bg-[#2B000D]/55">
-              {PROCESS_STAGES.map((stage) => {
-                const isActive = stage.id === activeStage.id;
+              {stages.map((stage) => {
+                const isActive = stage.id === activeStage?.id;
                 return (
                   <button
                     key={stage.id}
@@ -98,6 +101,7 @@ export function InternshipSection() {
 
             {/* Active Stage Detail Pane */}
             <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+              {activeStage && (
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeStage.id}
@@ -137,13 +141,14 @@ export function InternshipSection() {
                   </ul>
                 </motion.div>
               </AnimatePresence>
+              )}
             </div>
           </div>
         </div>
 
         {/* Complete Verbatim Internship Highlights Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {INTERNSHIP.highlights.map((bullet, idx) => (
+          {activeExp.highlights.map((bullet, idx) => (
             <div
               key={bullet}
               className="rounded-2xl bg-[#7C0A2A]/22 border border-[#7C0A2A] p-5 flex items-start gap-3.5 hover:border-[#D9476D]/75 transition-colors"

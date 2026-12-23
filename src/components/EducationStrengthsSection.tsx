@@ -1,7 +1,13 @@
 import { GraduationCap, Languages, Sparkles } from 'lucide-react';
-import { ADDITIONAL_SKILLS, PROFILE } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export function EducationStrengthsSection() {
+  const { profile, education, additionalSkills } = usePortfolio();
+  const primaryEdu = education[0] || {
+    degree: profile.degree,
+    institution: profile.college,
+    graduationYear: profile.graduationYear,
+  };
   return (
     <section
       id="education"
@@ -29,13 +35,13 @@ export function EducationStrengthsSection() {
 
               <div className="space-y-2">
                 <span className="inline-block px-3 py-1 rounded-full bg-[#D9476D] text-[#2B000D] font-mono text-xs font-bold">
-                  Graduation Year: {PROFILE.graduationYear}
+                  Graduation Year: {primaryEdu.graduationYear}
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-white pt-1">
-                  {PROFILE.degree}
+                  {primaryEdu.degree}
                 </h3>
                 <p className="text-base sm:text-lg font-semibold text-[#FFF0F4]/85">
-                  {PROFILE.college}
+                  {primaryEdu.institution}
                 </p>
               </div>
             </div>
@@ -49,7 +55,7 @@ export function EducationStrengthsSection() {
                 </span>
               </div>
               <div className="flex flex-wrap gap-2.5">
-                {PROFILE.languages.map((lang) => (
+                {profile.languages.map((lang) => (
                   <span
                     key={lang}
                     className="px-4 py-2 rounded-xl bg-[#7C0A2A]/45 border border-[#D9476D]/30 text-sm font-bold text-[#FFF0F4]"
@@ -71,16 +77,16 @@ export function EducationStrengthsSection() {
                 </h3>
               </div>
               <span className="font-mono text-xs font-semibold text-[#D9476D]">
-                5 CORE TRAITS
+                {additionalSkills.length} CORE TRAITS
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {ADDITIONAL_SKILLS.map((skill, idx) => (
+              {additionalSkills.map((skill, idx) => (
                 <div
                   key={skill.title}
                   className={`rounded-2xl border border-[#7C0A2A] p-5 bg-[#2B000D]/85 hover:border-[#D9476D]/70 transition-all ${
-                    idx === ADDITIONAL_SKILLS.length - 1 ? 'sm:col-span-2' : ''
+                    idx === additionalSkills.length - 1 ? 'sm:col-span-2' : ''
                   }`}
                 >
                   <div className="flex items-center gap-2.5 mb-2">

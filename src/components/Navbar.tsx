@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 const NAV_LINKS = [
   { href: '#about', label: 'About' },
@@ -11,6 +11,7 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
+  const { profile } = usePortfolio();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -31,15 +32,15 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-18 flex items-center justify-between gap-4">
         <a href="#home" className="flex items-center gap-3 group focus:outline-none">
           <span className="relative w-10 h-10 rounded-lg bg-[#7C0A2A] text-[#FFF0F4] font-mono font-bold text-sm flex items-center justify-center shadow-sm group-hover:bg-[#D9476D] group-hover:text-[#2B000D] transition-colors">
-            {PROFILE.monogram}
+            {profile.monogram}
             <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#D9476D] border-2 border-[#2B000D]" />
           </span>
           <div className="leading-tight">
             <span className="block text-sm font-extrabold tracking-[0.14em] text-[#FFF0F4] uppercase">
-              {PROFILE.name}
+              {profile.name}
             </span>
             <span className="block font-mono text-[11px] text-[#FFF0F4]/75">
-              B.E. Mechanical • 2026
+              B.E. Mechanical • {profile.graduationYear}
             </span>
           </div>
         </a>

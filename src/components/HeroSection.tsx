@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion';
 import { Cpu, ShieldCheck, Thermometer } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export function HeroSection() {
+  const { profile, experiences } = usePortfolio();
+  const primaryExperience = experiences[0];
   return (
     <section
       id="home"
@@ -30,25 +32,25 @@ export function HeroSection() {
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#7C0A2A]/35 border border-[#7C0A2A]">
               <span className="w-2.5 h-2.5 rounded-full bg-[#D9476D] ring-4 ring-[#D9476D]/25" />
               <span className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-[#FFF0F4]">
-                {PROFILE.degree} • Class of {PROFILE.graduationYear}
+                {profile.degree} • Class of {profile.graduationYear}
               </span>
             </div>
 
             <div className="space-y-3">
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-[#FFF0F4] leading-[1.05]">
-                {PROFILE.displayName}
+                {profile.displayName}
               </h1>
               <div className="flex items-center gap-3">
                 <span className="h-1.5 w-20 rounded-full bg-[#7C0A2A]" />
                 <span className="h-1.5 w-10 rounded-full bg-[#D9476D]" />
               </div>
               <p className="text-lg sm:text-xl font-semibold text-[#D9476D] pt-1">
-                Temperature Sensor Production • Functional Testing • Quality Inspection
+                {profile.tagline}
               </p>
             </div>
 
             <p className="text-base sm:text-lg text-[#FFF0F4]/85 leading-relaxed max-w-2xl">
-              {PROFILE.personalStatement}
+              {profile.personalStatement}
             </p>
 
             {/* Verified Summary Strip */}
@@ -69,11 +71,11 @@ export function HeroSection() {
                 <div className="flex items-center gap-2 text-[#D9476D] mb-1">
                   <ShieldCheck className="w-4 h-4" />
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-wider">
-                    Internship 2026
+                    Internship {primaryExperience?.year || '2026'}
                   </span>
                 </div>
                 <p className="text-sm font-bold text-[#FFF0F4]">
-                  JR Sensing &amp; Electronics Technologies
+                  {primaryExperience?.company || 'JR Sensing & Electronics Technologies'}
                 </p>
               </div>
 
@@ -112,8 +114,8 @@ export function HeroSection() {
               <div className="relative rounded-3xl bg-[#2B000D] p-2.5 shadow-2xl border border-[#7C0A2A]">
                 <div className="relative overflow-hidden rounded-2xl bg-[#2B000D] aspect-[4/5]">
                   <img
-                    src={PROFILE.profileImage}
-                    alt={`Portrait of ${PROFILE.displayName}`}
+                    src={profile.profileImage}
+                    alt={`Portrait of ${profile.displayName}`}
                     className="w-full h-full object-cover object-top"
                   />
                   <div
